@@ -1,0 +1,81 @@
+services:
+    php:
+        container_name: framework-php
+        build:
+            context: ../../../../
+            dockerfile: config/docker/php/local/Dockerfile
+        ports:
+            - "5173:5173"
+            - "4321:4321"
+            - "4173:4173"
+        environment:
+            - XDEBUG_PORT=9000
+            - XDEBUG_CLIENT_HOST=host.docker.internal
+        volumes:
+            - ../../../../:/var/www/html
+        depends_on:
+            - mysql
+            - redis
+        networks:
+            - lion
+
+    nginx:
+        container_name: framework-nginx
+        build:
+            context: ../../../../
+            dockerfile: config/docker/nginx/local/Dockerfile
+        ports:
+            - "8000:443"
+        depends_on:
+            - php
+        volumes:
+            - ../../../../:/var/www/html
+        networks:
+            - lion
+
+    mysql:
+        container_name: framework-mysql
+        image: mysql:8.4
+        ports:
+            - "3306:3306"
+        environment:
+            MYSQL_DATABASE: ${DB_NAME:-lion_database}
+            MYSQL_USER: ${DB_USER:-lion}
+            MYSQL_PASSWORD: ${DB_PASSWORD:-lion}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-lion}
+        volumes:
+            - mysql_data:/var/lib/mysql
+        networks:
+            - lion
+
+    redis:
+        container_name: framework-redis
+        image: redis:latest
+        ports:
+            - "6379:6379"
+        volumes:
+            - redis_data:/data
+        networks:
+            - lion
+
+    phpmyadmin:
+        container_name: framework-phpmyadmin
+        image: phpmyadmin/phpmyadmin
+        ports:
+            - "8080:80"
+        environment:
+            PMA_HOST: mysql
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-lion}
+        networks:
+            - lion
+
+volumes:
+    mysql_data:
+        driver: local
+    redis_data:
+        driver: local
+
+networks:
+    lion:
+        name: lion-framework-network
+        driver: bridge

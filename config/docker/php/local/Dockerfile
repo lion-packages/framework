@@ -20,9 +20,12 @@ RUN apt update -y \
 # ----------------------------------------------------------------------------------------------------------------------
 # PHP Extensions
 # ----------------------------------------------------------------------------------------------------------------------
-RUN pecl install redis xdebug \
-    && docker-php-ext-install mbstring gd zip pdo pdo_mysql \
-    && docker-php-ext-enable xdebug redis gd zip
+RUN docker-php-ext-install -j$(nproc) mbstring gd zip pdo pdo_mysql \
+    && curl -fL --output /usr/local/bin/pie https://github.com/php/pie/releases/latest/download/pie.phar \
+    && chmod +x /usr/local/bin/pie \
+    && pie install --no-interaction --auto-install-build-tools xdebug/xdebug \
+    && pie install --no-interaction --auto-install-build-tools pie-extensions/redis \
+    && docker-php-ext-enable gd zip xdebug redis
 
 RUN { \
     echo "xdebug.mode=develop,coverage,debug"; \
