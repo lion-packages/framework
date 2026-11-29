@@ -1,0 +1,27 @@
+parameters:
+    level: 10
+    tmpDir: %currentWorkingDirectory%/storage/cache/phpstan
+    paths:
+        - %currentWorkingDirectory%/app
+        - %currentWorkingDirectory%/tests/PHPUnit/App
+        - %currentWorkingDirectory%/tests/PHPUnit/Database
+        - %currentWorkingDirectory%/tests/PHPUnit/DataProviders
+    excludePaths:
+        - %currentWorkingDirectory%/.github
+        - %currentWorkingDirectory%/config/docker
+        - %currentWorkingDirectory%/config/libraries
+        - %currentWorkingDirectory%/database
+        - %currentWorkingDirectory%/public
+        - %currentWorkingDirectory%/resources
+        - %currentWorkingDirectory%/storage
+        - %currentWorkingDirectory%/vendor
+        # - %currentWorkingDirectory%/tests/Http
+        # - %currentWorkingDirectory%/tests/K6
+        - %currentWorkingDirectory%/.editorconfig
+        - %currentWorkingDirectory%/.env*
+        - %currentWorkingDirectory%/.gitignore
+        - %currentWorkingDirectory%/.styleci.yml
+        - %currentWorkingDirectory%/composer.*
+        - %currentWorkingDirectory%/LICENSE
+        - %currentWorkingDirectory%/lion
+        - %currentWorkingDirectory%/npm

@@ -8,6 +8,7 @@
 /tests/PHPUnit/build/
 /.phplint.cache/
 .phpunit.result.cache
+/storage/cache/
 # ------------------------------------------------------------------------------
 
 # Ignore dependency files ------------------------------------------------------
