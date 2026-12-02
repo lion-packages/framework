@@ -925,16 +925,16 @@
         },
         {
             "name": "lion/bundle",
-            "version": "v19.3.0",
+            "version": "v19.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lion-packages/bundle.git",
-                "reference": "74fdd8e829d94d2fcba3960d91827bc08c400aa9"
+                "reference": "f6868a64118194b1741e5bdc17ca04a2b8e2a2a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lion-packages/bundle/zipball/74fdd8e829d94d2fcba3960d91827bc08c400aa9",
-                "reference": "74fdd8e829d94d2fcba3960d91827bc08c400aa9",
+                "url": "https://api.github.com/repos/lion-packages/bundle/zipball/f6868a64118194b1741e5bdc17ca04a2b8e2a2a1",
+                "reference": "f6868a64118194b1741e5bdc17ca04a2b8e2a2a1",
                 "shasum": ""
             },
             "require": {
@@ -1004,7 +1004,8 @@
                 "issues": "https://github.com/lion-packages/bundle/issues",
                 "source": "https://github.com/lion-packages/bundle"
             },
-            "time": "2026-11-29T00:28:15+00:00"
+            "time": "2026-12-02T21:59:09+00:00",
+            "published-time": "2026-12-02T22:00:32+00:00"
         },
         {
             "name": "lion/command",
@@ -1279,31 +1280,31 @@
         },
         {
             "name": "lion/mailer",
-            "version": "v8.0.6",
+            "version": "v8.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lion-packages/mailer.git",
-                "reference": "2a6181b5edd37081a0592d0273af43e3dca9a62f"
+                "reference": "ad5443293fbb50801558c8b8273a7e7e9d91c858"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lion-packages/mailer/zipball/2a6181b5edd37081a0592d0273af43e3dca9a62f",
-                "reference": "2a6181b5edd37081a0592d0273af43e3dca9a62f",
+                "url": "https://api.github.com/repos/lion-packages/mailer/zipball/ad5443293fbb50801558c8b8273a7e7e9d91c858",
+                "reference": "ad5443293fbb50801558c8b8273a7e7e9d91c858",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.5"
             },
             "require-dev": {
-                "infection/infection": "^0.29.14 || ^0.31.0 || ^0.32.0 || ^0.33.0 || ^0.34.0 || ^0.35.0",
+                "infection/infection": "^0.35.0",
                 "lion/test": "^4.0",
                 "overtrue/phplint": "^9.5",
-                "phpmailer/phpmailer": "^6.9 || ^7.0",
+                "phpmailer/phpmailer": "^7.0",
                 "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^12.0 || ^13.0",
-                "squizlabs/php_codesniffer": "^3.12 || ^4.0",
-                "symfony/mailer": "^7.0 || ^8.0",
-                "symfony/mime": "^6.3 || ^7.0 || ^8.0",
+                "phpunit/phpunit": "^13.0",
+                "squizlabs/php_codesniffer": "^4.0",
+                "symfony/mailer": "^8.0",
+                "symfony/mime": "^8.0",
                 "vlucas/phpdotenv": "^5.6"
             },
             "type": "library",
@@ -1327,7 +1328,8 @@
                 "issues": "https://github.com/lion-packages/mailer/issues",
                 "source": "https://github.com/lion-packages/mailer"
             },
-            "time": "2026-11-16T16:33:13+00:00"
+            "time": "2026-12-02T15:30:13+00:00",
+            "published-time": "2026-12-02T15:30:39+00:00"
         },
         {
             "name": "lion/phroute",
@@ -4979,16 +4981,16 @@
     "packages-dev": [
         {
             "name": "lion/test",
-            "version": "v4.1.7",
+            "version": "v4.1.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lion-packages/test.git",
-                "reference": "316b7496b8f244f230138b8a368fb3f4cd3871e5"
+                "reference": "b09b3573e233ae830b7ae229aa72d6e4ac712ee3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lion-packages/test/zipball/316b7496b8f244f230138b8a368fb3f4cd3871e5",
-                "reference": "316b7496b8f244f230138b8a368fb3f4cd3871e5",
+                "url": "https://api.github.com/repos/lion-packages/test/zipball/b09b3573e233ae830b7ae229aa72d6e4ac712ee3",
+                "reference": "b09b3573e233ae830b7ae229aa72d6e4ac712ee3",
                 "shasum": ""
             },
             "require": {
@@ -5024,7 +5026,8 @@
                 "issues": "https://github.com/lion-packages/test/issues",
                 "source": "https://github.com/lion-packages/test"
             },
-            "time": "2026-11-17T17:33:19+00:00"
+            "time": "2026-12-02T14:49:10+00:00",
+            "published-time": "2026-12-02T14:49:50+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -7757,5 +7760,5 @@
         "php": ">=8.5"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
