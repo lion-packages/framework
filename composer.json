@@ -33,7 +33,7 @@
     },
     "require": {
         "php": ">=8.5",
-        "lion/bundle": "^19.3",
+        "lion/bundle": "^19.4",
         "lion/mailer": "^8.0",
         "symfony/mailer": "^8.0"
     },
