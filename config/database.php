@@ -10,18 +10,18 @@
 
 declare(strict_types=1);
 
-use Lion\Database\Driver;
+use Lion\Database\Connection;
 
-Driver::run([
-    'default' => env('DB_DEFAULT', 'local'),
-    'connections' => [
-        'local' => [
-            'type' => env('DB_TYPE', 'mysql'),
-            'host' => env('DB_HOST', 'mysql'),
-            'port' => env('DB_PORT', 3306),
-            'dbname' => env('DB_NAME', 'lion_database'),
-            'user' => env('DB_USER', 'root'),
-            'password' => env('DB_PASSWORD', 'lion'),
+return [
+    Connection::CONNECTION_DEFAULT => env('DB_DEFAULT', 'local'),
+    Connection::CONNECTION_CONNECTIONS => [
+        env('DB_DEFAULT', 'local') => [
+            Connection::CONNECTION_TYPE => env('DB_TYPE', 'mysql'),
+            Connection::CONNECTION_HOST => env('DB_HOST', 'mysql'),
+            Connection::CONNECTION_PORT => env('DB_PORT', 3306),
+            Connection::CONNECTION_DBNAME => env('DB_NAME', 'lion_database'),
+            Connection::CONNECTION_USER => env('DB_USER', 'root'),
+            Connection::CONNECTION_PASSWORD => env('DB_PASSWORD', 'lion'),
         ],
     ],
-]);
+];

@@ -11,8 +11,7 @@
     "license": "MIT",
     "autoload": {
         "files": [
-            "app/helpers.php",
-            "routes/middleware.php"
+            "app/helpers.php"
         ],
         "psr-4": {
             "App\\": "app/",
@@ -24,8 +23,7 @@
     },
     "autoload-dev": {
         "files": [
-            "app/helpers.php",
-            "routes/middleware.php"
+            "app/helpers.php"
         ],
         "psr-4": {
             "Tests\\": "tests/"

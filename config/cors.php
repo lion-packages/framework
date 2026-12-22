@@ -10,25 +10,13 @@
  * -----------------------------------------------------------------------------
  */
 
-declare(strict_types=1);
-
-use Lion\Request\Http;
-
 /** @var string $serverUrlAud */
 $serverUrlAud = env('SERVER_URL_AUD', 'http://localhost:5173');
 
-header('Access-Control-Allow-Origin: ' . $serverUrlAud);
-
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS');
-
-header('Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Authorization');
-
-header('Access-Control-Max-Age: 3600');
-
-if (Http::OPTIONS === $_SERVER['REQUEST_METHOD']) {
-    http_response_code(Http::OK);
-
-    exit(0);
-}
-
-header('Content-Type: application/json; charset=UTF-8');
+return [
+    'Access-Control-Allow-Origin' => $serverUrlAud,
+    'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+    'Access-Control-Allow-Headers' => 'Origin, X-Requested-With, Content-Type, Accept, Authorization',
+    'Access-Control-Max-Age' => '3600',
+    'Content-Type' => 'application/json; charset=UTF-8',
+];

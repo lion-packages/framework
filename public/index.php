@@ -1,12 +1,28 @@
 <?php
 
+define('LION_START', microtime(true));
+
+const IS_INDEX = true;
+
+use Lion\Bundle\Helpers\Kernel\ApiKernel;
+
 /**
  * -----------------------------------------------------------------------------
- * Initialization file.
+ * Register The Auto Loader
  * -----------------------------------------------------------------------------
- * Class initialization file, initialize all the resources needed for your web
- * application.
+ * Composer provides a convenient, automatically generated class loader for
+ * this application
  * -----------------------------------------------------------------------------
  */
 
-include_once(__DIR__ . '/../config/bootstrap.php');
+require_once(__DIR__ . '/../vendor/autoload.php');
+
+/**
+ * -----------------------------------------------------------------------------
+ * API kernel entry point.
+ * -----------------------------------------------------------------------------
+ * Delegates environment loading, database initialization, command discovery,
+ * and execution to ConsoleKernel, propagating its exit code to the system.
+ * -----------------------------------------------------------------------------
+ */
+ApiKernel::forApi(__DIR__ . '/../')->handle();

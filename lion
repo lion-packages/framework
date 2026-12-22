@@ -1,76 +1,40 @@
 <?php
 
-declare(strict_types=1);
+use Lion\Bundle\Helpers\Kernel\ConsoleKernel;
 
+/**
+ * -----------------------------------------------------------------------------
+ * Execution start timestamp for the CLI binary.
+ * -----------------------------------------------------------------------------
+ * Used for timing metrics and debugging the command lifecycle.
+ * -----------------------------------------------------------------------------
+ */
 define('LION_START', microtime(true));
 
+/**
+ * -----------------------------------------------------------------------------
+ * Indicates that the entry point is the CLI rather than the web front
+ * controller.
+ * -----------------------------------------------------------------------------
+ */
 const IS_INDEX = false;
 
 /**
  * -----------------------------------------------------------------------------
- * Register The Auto Loader
+ * Composer autoloader.
  * -----------------------------------------------------------------------------
- * Composer provides a convenient, automatically generated class loader for
- * this application
- * -----------------------------------------------------------------------------
- */
-
-require_once(__DIR__ . '/vendor/autoload.php');
-
-use Dotenv\Dotenv;
-use Lion\Bundle\Commands\CommandHandler;
-use Lion\Files\Store;
-
-/**
- * -----------------------------------------------------------------------------
- * Register environment variable loader automatically
- * -----------------------------------------------------------------------------
- * .dotenv provides an easy way to access environment variables with $_ENV
+ * Registers class autoloading and helpers required before initializing
+ * the console kernel.
  * -----------------------------------------------------------------------------
  */
-
-if (isSuccess(new Store()->exist(__DIR__ . '/.env'))) {
-    Dotenv::createMutable(__DIR__)->load();
-}
+require_once __DIR__ . '/vendor/autoload.php';
 
 /**
  * -----------------------------------------------------------------------------
- * Database initialization
+ * Console kernel entry point.
  * -----------------------------------------------------------------------------
- * */
-
-include_once(__DIR__ . '/config/database.php');
-
-/**
- * -----------------------------------------------------------------------------
- * Email initialization
- * -----------------------------------------------------------------------------
- * */
-
-include_once(__DIR__ . '/config/email.php');
-
-/**
- * -----------------------------------------------------------------------------
- * Local zone configuration
+ * Delegates environment loading, database initialization, command discovery,
+ * and execution to ConsoleKernel, propagating its exit code to the system.
  * -----------------------------------------------------------------------------
  */
-
-date_default_timezone_set(env('SERVER_DATE_TIMEZONE', 'America/Bogota'));
-
-/**
- * -----------------------------------------------------------------------------
- * Run The lion Application
- * -----------------------------------------------------------------------------
- * This is where the commands for your application are executed
- * -----------------------------------------------------------------------------
- */
-
-new CommandHandler('Lion-Framework')
-    ->registerCommands(
-        './vendor/lion/bundle/src/LionBundle/Commands/Lion/',
-        'Lion\\Bundle\\Commands\\Lion\\',
-        'Commands/Lion/'
-    )
-    ->registerCommands('./app/Console/Commands/', 'App\\Console\\Commands\\', 'Console/Commands/')
-    ->getApplication()
-    ->run();
+ConsoleKernel::forCli(__DIR__)->handle();
