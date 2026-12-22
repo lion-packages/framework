@@ -8,8 +8,6 @@
  * -----------------------------------------------------------------------------
  */
 
-declare(strict_types=1);
-
 use Lion\Route\Route;
 
 Route::get('/', fn (): stdClass => info('[index]'));
