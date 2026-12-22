@@ -77,5 +77,5 @@ volumes:
 
 networks:
     lion:
-        name: lion-framework-network
+        name: lion-framework-local-network
         driver: bridge

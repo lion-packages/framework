@@ -1,15 +1,18 @@
 FROM php:8.5-fpm
 
 ARG DEBIAN_FRONTEND=noninteractive
-# ----------------------------------------------------------------------------------------------------------------------
-USER root
 
+ENV NVM_DIR=/home/lion/.nvm
+
+SHELL ["/bin/bash", "--login", "-c"]
+
+USER root
 # ----------------------------------------------------------------------------------------------------------------------
-# Create user
+# Create user ----------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN useradd -m lion && echo 'lion:lion' | chpasswd && usermod -aG sudo lion && usermod -s /bin/bash lion
 # ----------------------------------------------------------------------------------------------------------------------
-# Dependencies
+# Dependencies ---------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN apt update -y \
     && apt-get install -y --no-install-recommends \
@@ -18,26 +21,13 @@ RUN apt update -y \
     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 # ----------------------------------------------------------------------------------------------------------------------
-# PHP Extensions
+# PHP Extensions -------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN docker-php-ext-install -j$(nproc) mbstring gd zip pdo pdo_mysql \
     && curl -fL --output /usr/local/bin/pie https://github.com/php/pie/releases/latest/download/pie.phar \
     && chmod +x /usr/local/bin/pie \
-    && pie install --no-interaction --auto-install-build-tools xdebug/xdebug \
     && pie install --no-interaction --auto-install-build-tools pie-extensions/redis \
-    && docker-php-ext-enable gd zip xdebug redis
-
-RUN { \
-    echo "xdebug.mode=develop,coverage,debug"; \
-    echo "xdebug.remote_autostart=off"; \
-    echo "xdebug.remote_connect_back=off"; \
-    echo "xdebug.start_with_request=yes"; \
-    echo "xdebug.idekey=docker"; \
-    echo "xdebug.log=/dev/stdout"; \
-    echo "xdebug.log_level=0"; \
-    echo "xdebug.client_host=host.docker.internal"; \
-    echo "xdebug.client_port=9000"; \
-} >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+    && docker-php-ext-enable gd zip redis
 
 RUN { \
     echo "pm = dynamic"; \
@@ -59,25 +49,22 @@ RUN { \
 } > /usr/local/etc/php/conf.d/production.ini
 # ----------------------------------------------------------------------------------------------------------------------
 USER lion
-
-SHELL ["/bin/bash", "--login", "-i", "-c"]
 # ----------------------------------------------------------------------------------------------------------------------
-# Install nvm, Node.js and npm
+# Install nvm, Node.js and npm -----------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash \
-    && source /home/lion/.bashrc \
+RUN curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash \
+    && . "$NVM_DIR/nvm.sh" \
     && nvm install 24 \
+    && nvm alias default 24 \
     && npm install -g npm
 # ----------------------------------------------------------------------------------------------------------------------
-# Install OhMyZsh
+# Install OhMyZsh ------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN sh -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
 # ----------------------------------------------------------------------------------------------------------------------
 USER root
-
-SHELL ["/bin/bash", "--login", "-c"]
 # ----------------------------------------------------------------------------------------------------------------------
-# Install logo-ls
+# Install logo-ls ------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN ARCH=$(uname -m) && \
     if [ "$ARCH" = "x86_64" ]; then \
@@ -91,7 +78,7 @@ RUN ARCH=$(uname -m) && \
     rm logo-ls_*.deb && \
     curl https://raw.githubusercontent.com/UTFeight/logo-ls-modernized/master/INSTALL | bash
 # ----------------------------------------------------------------------------------------------------------------------
-# Add configuration in .zshrc
+# Add configuration in .zshrc ------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 RUN echo 'export NVM_DIR="$HOME/.nvm"' >> /home/lion/.zshrc \
     && echo '[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' >> /home/lion/.zshrc \
@@ -99,12 +86,14 @@ RUN echo 'export NVM_DIR="$HOME/.nvm"' >> /home/lion/.zshrc \
     && echo 'alias ls="logo-ls"' >> /home/lion/.zshrc \
     && source /home/lion/.zshrc
 # ----------------------------------------------------------------------------------------------------------------------
-# Copy files / Permissions
+# Copy files / Permissions ---------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 COPY . .
 
 COPY config/docker/nginx/local/certs/localhost.pem /usr/local/share/ca-certificates/localhost.crt
-
+# ----------------------------------------------------------------------------------------------------------------------
+# Init project ---------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
 RUN update-ca-certificates \
     && sed -i 's/^user = www-data/user = lion/' /usr/local/etc/php-fpm.d/www.conf \
     && sed -i 's/^group = www-data/group = lion/' /usr/local/etc/php-fpm.d/www.conf \
