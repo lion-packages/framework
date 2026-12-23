@@ -935,16 +935,16 @@
         },
         {
             "name": "lion/bundle",
-            "version": "v19.4.4",
+            "version": "v19.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lion-packages/bundle.git",
-                "reference": "a9abcaff99f014fcf6905ac1cfef18afba20299d"
+                "reference": "98f610433d03c194d39de28a41dd96d04e02a84d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lion-packages/bundle/zipball/a9abcaff99f014fcf6905ac1cfef18afba20299d",
-                "reference": "a9abcaff99f014fcf6905ac1cfef18afba20299d",
+                "url": "https://api.github.com/repos/lion-packages/bundle/zipball/98f610433d03c194d39de28a41dd96d04e02a84d",
+                "reference": "98f610433d03c194d39de28a41dd96d04e02a84d",
                 "shasum": ""
             },
             "require": {
@@ -1015,8 +1015,8 @@
                 "issues": "https://github.com/lion-packages/bundle/issues",
                 "source": "https://github.com/lion-packages/bundle"
             },
-            "time": "2026-12-22T22:38:48+00:00",
-            "published-time": "2026-12-22T22:39:13+00:00"
+            "time": "2026-12-23T21:32:23+00:00",
+            "published-time": "2026-12-23T21:32:57+00:00"
         },
         {
             "name": "lion/command",
