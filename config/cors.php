@@ -14,9 +14,17 @@
 $serverUrlAud = env('SERVER_URL_AUD', 'http://localhost:5173');
 
 return [
-    'Access-Control-Allow-Origin' => $serverUrlAud,
-    'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers' => 'Origin, X-Requested-With, Content-Type, Accept, Authorization',
-    'Access-Control-Max-Age' => '3600',
-    'Content-Type' => 'application/json; charset=UTF-8',
+    'headers' => [
+        'Access-Control-Allow-Origin' => $serverUrlAud,
+        'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
+        'Access-Control-Allow-Headers' => 'Origin, X-Requested-With, Content-Type, Accept, Authorization',
+        'Access-Control-Max-Age' => '3600',
+        'Content-Type' => 'application/json; charset=UTF-8',
+    ],
+    'ini' => [
+        'expose_php' => 'off',
+    ],
+    'remove_headers' => [
+        'X-Powered-By',
+    ],
 ];

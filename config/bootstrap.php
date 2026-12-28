@@ -30,4 +30,8 @@ use Lion\Bundle\Kernel\ApiKernel;
  * and execution to ConsoleKernel, propagating its exit code to the system.
  * -----------------------------------------------------------------------------
  */
-ApiKernel::forApi(__DIR__ . '/../')->handle();
+ApiKernel::forApi(
+    basePath: __DIR__ . '/../',
+    mutableEnv: true
+)
+    ->handle();
