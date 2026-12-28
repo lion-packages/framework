@@ -8,13 +8,9 @@
  * -----------------------------------------------------------------------------
  */
 
-declare(strict_types=1);
-
 use Lion\Bundle\Enums\LogTypeEnum;
-use Lion\Bundle\Support\ExceptionHandler;
 
-ExceptionHandler::handle([
-
+return [
     /**
      * -------------------------------------------------------------------------
      * Add additional exception information to the JSON.
@@ -22,7 +18,6 @@ ExceptionHandler::handle([
      * If true, the exception information will be added to the JSON response.
      * -------------------------------------------------------------------------
      */
-
     'addInformation' => false,
 
     /**
@@ -32,17 +27,19 @@ ExceptionHandler::handle([
      * This function will be called when an exception occurs.
      * -------------------------------------------------------------------------
      */
-
     'callback' => function (int|string $code, Throwable $exception): void {
-        logger($exception->getMessage(), LogTypeEnum::ERROR, [
-            'exception-type' => get_class($exception),
-            'exception-code' => $code,
-            'exception-message' => $exception->getMessage(),
-            'exception-file' => $exception->getFile(),
-            'exception-line' => $exception->getLine(),
-            'exception-trace' => $exception->getTraceAsString(),
-            'exception-previous' => $exception->getPrevious(),
-        ]);
+        logger(
+            message: $exception->getMessage(),
+            logType:  LogTypeEnum::ERROR,
+            data: [
+                'exception-type' => get_class($exception),
+                'exception-code' => $code,
+                'exception-message' => $exception->getMessage(),
+                'exception-file' => $exception->getFile(),
+                'exception-line' => $exception->getLine(),
+                'exception-trace' => $exception->getTraceAsString(),
+                'exception-previous' => $exception->getPrevious(),
+            ]
+        );
     },
-
-]);
+];

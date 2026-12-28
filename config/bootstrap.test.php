@@ -17,7 +17,7 @@ define('LION_START', microtime(true));
  * the console kernel.
  * -----------------------------------------------------------------------------
  */
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once(__DIR__ . '/../vendor/autoload.php');
 
 use Lion\Bundle\Kernel\TestKernel;
 
@@ -29,4 +29,8 @@ use Lion\Bundle\Kernel\TestKernel;
  * and execution to ConsoleKernel, propagating its exit code to the system.
  * -----------------------------------------------------------------------------
  */
-TestKernel::forTest(dirname(__DIR__))->handle();
+TestKernel::forTest(
+    basePath: __DIR__ . '/../',
+    mutableEnv: true
+)
+    ->handle();
